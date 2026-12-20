@@ -50,7 +50,7 @@ def cnn_predictions(args, planes, x_test, device) -> dict:
     planes_t, x_t = torch.from_numpy(planes).to(device), torch.from_numpy(x_test).to(device)
     preds = {}
     for tag in args.tags:
-        state = torch.load(f"models/cnn_{tag}.pt", map_location=device)
+        state = torch.load(f"models/cnn_{tag}.pt", map_location=device, weights_only=True)
         model = BlunderNet(N_PLANES, x_test.shape[1], channels=args.channels, blocks=args.blocks,
                            n_outputs=len(thresholds)).to(device)
         model.load_state_dict(state)

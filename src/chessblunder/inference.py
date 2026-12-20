@@ -68,7 +68,7 @@ class BlunderEnsemble:
         for path in paths:
             model = BlunderNet(N_PLANES, len(self.mu), channels=channels, blocks=blocks,
                                n_outputs=len(THRESHOLDS)).to(self.device)
-            model.load_state_dict(torch.load(path, map_location=self.device))
+            model.load_state_dict(torch.load(path, map_location=self.device, weights_only=True))
             self.models.append(model.eval())
 
     def predict_inputs(self, planes: np.ndarray, x: np.ndarray) -> np.ndarray:

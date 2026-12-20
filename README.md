@@ -95,15 +95,17 @@ The same pattern appeared independently in LightGBM and in two CNN variants on a
 ## Run the demo
 
 ```
+pip install torch
 pip install -r requirements.txt
+pip install -e .
 streamlit run app/streamlit_demo.py
 ```
 
-Enter moves or a FEN, both ratings and both clocks. The app shows the blunder probability from the five networks, and a chart of how the probability changes as the mover's clock changes. The trained weights (`models/`) are included in the repository. It runs on CPU.
+Run these from the repository root. Enter moves or a FEN, both ratings and both clocks. The app shows the blunder probability from the five networks, and a chart of how the probability changes as the mover's clock changes. The trained weights (`models/`) are included in the repository. It runs on CPU.
 
 ## Reproduce
 
-Requires Python 3.11+. PyTorch is installed separately because the right build depends on your GPU (RTX 50-series cards need a CUDA 12.8+ build; see [pytorch.org](https://pytorch.org)).
+Requires Python 3.10+. PyTorch is installed separately because the right build depends on your GPU (RTX 50-series cards need a CUDA 12.8+ build; see [pytorch.org](https://pytorch.org)).
 
 ```
 python -m venv .venv
@@ -142,7 +144,7 @@ Everything is seeded, and all models use the same sampled rows. Developed on Win
 ```
 src/chessblunder/   pgn_stream, extract, labelling, features, encoding, model, inference
 scripts/            collect_games, build_dataset, train_baseline, compare_xgboost,
-                    train_cnn, analyze_cnn, evaluate_ensemble, final_eval
+                    train_cnn, analyse_cnn, evaluate_ensemble, final_eval
 app/                streamlit_demo.py
 models/             the five CNN checkpoints and the input scaler used by the demo
 results/            saved outputs of the main experiments
