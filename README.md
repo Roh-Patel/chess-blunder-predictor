@@ -126,7 +126,7 @@ for %s in (0 1 2 3 4) do python scripts/train_cnn.py --data data/processed/moves
 python scripts/final_eval.py --data data/processed/moves_250k.parquet --cache data/processed/baseline_features_250k.parquet
 ```
 
-Everything is seeded, and all models use the same sampled rows. Developed on Windows 11 with an RTX 5070 (12 GB); one CNN seed takes roughly 5-10 minutes to train once the data is prepared.
+Data sampling and model initialisation are seeded, and all models use the same sampled rows. GPU training is not bit-for-bit deterministic (cuDNN autotuning is on), so retraining a CNN may give slightly different numbers from those reported here. Developed on Windows 11 with an RTX 5070 (12 GB); one CNN seed takes roughly 5-10 minutes to train once the data is prepared.
 
 ## Limitations
 
