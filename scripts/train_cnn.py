@@ -206,6 +206,8 @@ def main() -> None:
     best_state = train_model(model, train_t, val_t, val_y, args, device, primary)
     model.load_state_dict(best_state)
     torch.save(best_state, f"models/cnn_{tag}.pt")
+    if args.hybrid and use_clock:  # the demo's input layout; every seed uses the same rows, so the same scaler
+        np.savez("models/scaler.npz", mu=mu, sd=sd)
 
     p_cnn = predict(model, *val_t, device, primary)
     np.save(f"data/processed/cnn_val_preds_{tag}.npy", p_cnn)
