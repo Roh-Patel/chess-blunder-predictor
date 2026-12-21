@@ -65,7 +65,7 @@ The CNN also wins in every band of prior win probability (PR-AUC, CNN vs LightGB
 
 The same pattern appeared independently in LightGBM and in two CNN variants on an earlier, smaller dataset (confidence intervals for the final-minute gain excluded zero in each). Only about 3% of positions have under a minute left, which is why the effect is invisible in aggregate metrics.
 
-*A caution about interpretation.* The raw blunder rate does **not** rise with falling clock in the test set (9.6%, 9.0%, 9.0%, 9.6% and 9.8% for clocks of 0-30 s, 30-60 s, 60-120 s, 120-300 s and over 300 s). Positions with little time left are mostly late in the game and often already decided, which hides the effect. Once game phase is held fixed, in balanced positions (25-75% win probability) the blunder rate does rise: from 12.0% (over 300 s) to 19.3% (60 s or less) at plies 30-50, and from 12.7% to 16.8% at plies 50-80. These figures come from the validation split of the smaller early dataset, and some cells are small. The claim supported by the data is that clock features improve prediction in the final minute, not that time pressure causes blunders.
+*A caution about interpretation.* The raw blunder rate does **not** rise with falling clock in the test set (9.6%, 9.0%, 9.0%, 9.6% and 9.8% for clocks of 0-30 s, 30-60 s, 60-120 s, 120-300 s and over 300 s). Positions with little time left are mostly late in the game and often already decided, which hides the effect. Once game phase is held fixed, in balanced positions (25-75% win probability) the blunder rate does rise: from 13.7% (over 300 s) to 20.3% (60 s or less) at plies 31-50, and from 14.4% to 18.7% at plies 51-80. These figures come from the training split (see `notebooks/EDA.ipynb`), and the smallest of these cells has about 1,800 moves. The claim supported by the data is that clock features improve prediction in the final minute, not that time pressure causes blunders.
 
 **3. Feeding hand-crafted features into the CNN was the biggest single improvement.** A CNN on raw board planes alone lost to LightGBM at first. After regularisation and more data it overtook it (validation log loss 0.2870 vs 0.2888), and adding the hand-crafted features to its scalar branch took it to 0.2838. Its weakness before that was in positions where one side is far ahead, where counting material explicitly helps.
 
@@ -148,7 +148,8 @@ scripts/            collect_games, build_dataset, train_baseline, compare_xgboos
 app/                streamlit_demo.py
 models/             the five CNN checkpoints and the input scaler used by the demo
 results/            saved outputs of the main experiments
-tests/              unit tests for the label logic
+notebooks/          EDA.ipynb, exploratory checks on the move dataset
+tests/              unit tests for labels, game extraction, features, encoding and inference helpers
 ```
 
 ## Data and credits
